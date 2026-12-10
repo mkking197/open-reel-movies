@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="Discover movies, watch trailers, and browse classics and new releases.">
+<title>Open Reel — Movies for every era</title>
+<link rel="preconnect" href="https://api.themoviedb.org">
+<link rel="preconnect" href="https://image.tmdb.org">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="nav-bar">
+  <a class="brand" href="#top" id="homeLink">OPEN<span>REEL</span></a>
+  <nav><a href="#top">Home</a><a href="#trending">Trending</a><a href="#newMovies">New releases</a><a href="#classics">Classics</a></nav>
+  <div class="nav-tools">
+    <form id="searchForm" class="nav-search"><input id="searchInput" type="search" placeholder="Search movies" aria-label="Search movies"><button aria-label="Search">⌕</button></form>
+    <span id="networkStatus" class="network-status">CHECKING…</span>
+    <button id="accountButton" class="account-button" type="button">SIGN IN</button>
+  </div>
+</header>
+<main id="top">
+  <section class="feature" id="heroBanner">
+    <div class="feature-shade"></div>
+    <div class="feature-content">
+      <p class="eyebrow">OPEN REEL FEATURE</p>
+      <h1 id="heroTitle">Movies for every era</h1>
+      <p id="heroOverview">Search for your next favorite movie.</p>
+      <div class="feature-actions"><button id="heroTrailer" class="primary-button" type="button">▶ Watch trailer</button><a id="heroDetails" class="secondary-button" href="https://www.themoviedb.org" target="_blank" rel="noopener">ⓘ More info</a></div>
+    </div>
+    <div class="feature-bottom"><span>ONLINE MOVIE GUIDE</span><span id="heroYear">NEW RELEASES • CLASSICS</span></div>
+  </section>
+  <section id="homeBrowse" class="browse-content">
+    <section class="movie-shelf" id="trending"><div class="shelf-heading"><h2>Trending now</h2><span>Popular this week</span></div><div class="movie-row" id="trendingRow"></div></section>
+    <section class="movie-shelf" id="newMovies"><div class="shelf-heading"><h2>New releases</h2><span>Now playing</span></div><div class="movie-row" id="newRow"></div></section>
+    <section class="movie-shelf" id="classics"><div class="shelf-heading"><h2>Movie classics</h2><span>From every era</span></div><div class="movie-row" id="classicRow"></div></section>
+  </section>
+  <section id="searchSection" class="search-results" hidden>
+    <div class="shelf-heading"><div><p class="eyebrow">SEARCH THE MOVIE GUIDE</p><h2 id="resultsTitle">Search results</h2></div></div>
+    <p id="statusLine" class="status-line" aria-live="polite"></p>
+    <div id="movieGrid" class="search-grid"></div>
+    <button id="loadMore" class="more-button" type="button" hidden>LOAD MORE</button>
+  </section>
+  <section class="about"><p class="eyebrow">MOVIES FOR EVERY ERA</p><p>Open Reel helps you discover films and trailers, then links to TMDB for viewing options. It does not host movie files.</p></section>
+</main>
+<footer><a class="brand" href="#top">OPEN<span>REEL</span></a><p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p><a href="https://www.themoviedb.org" target="_blank" rel="noopener">THE MOVIE DATABASE ↗</a></footer>
+<dialog class="modal trailer-modal" id="trailerDialog"><div class="modal-bar"><strong>Movie trailer</strong><button type="button" data-close="trailerDialog" aria-label="Close">✕</button></div><div class="video-frame"><iframe id="trailerFrame" title="Movie trailer" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div></dialog>
+<dialog class="modal account-modal" id="authDialog"><div class="modal-bar"><strong id="authHeading">Sign in to Open Reel</strong><button type="button" data-close="authDialog" aria-label="Close">✕</button></div><p class="account-intro">Use your email to create an account or sign in.</p><form id="authForm"><label for="authEmail">Email</label><input id="authEmail" name="email" type="email" required autocomplete="email"><label for="authPassword">Password</label><input id="authPassword" name="password" type="password" minlength="8" required autocomplete="current-password"><button id="authSubmit" class="primary-button" type="submit">SIGN IN</button></form><button id="authSwitch" class="text-button" type="button">New here? Create an account</button><p id="authStatus" class="auth-status" aria-live="polite"></p></dialog>
+</body>
+</html>
